@@ -1,5 +1,7 @@
 # Análise — Petshop Dev
 
+> **Registro histórico, de 28/09/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 ## 1. Especificação
 
 Landing page para gerar contatos pelo WhatsApp: quem visita entende os serviços, confia na loja e chama no WhatsApp com a mensagem já pronta.
