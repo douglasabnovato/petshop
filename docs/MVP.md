@@ -41,6 +41,7 @@ Ciclo de 16/11/2026: teste de ponta a ponta do fluxo principal com axe e celular
 
 ## Histórico
 
+- 25/12/2026 (na branch, ainda fora da `main`): aviso de demonstração no topo; telefone e e-mail de exemplo trocados por valores que não existem, e o link do WhatsApp sem número enquanto `isDemo` for `true`, então o teste do critério 3 passa a conferir a mensagem e a falta do número; 5 imagens em WebP (de cerca de 2,6 MB para 92 KB); cartão de compartilhamento de 1200 x 630; `vite` 8.3.7, `cross-spawn` 7.1.2, `minimatch` 11.0.10, `semver` 7.8.6 e `postcss-selector-parser` 6.1.6 no lock (`npm audit --package-lock-only`: 0). O critério 9 só muda quando a correção chegar à `main`.
 - 21/12/2026: 4 alertas abertos do Dependabot sem decisão (4 de desenvolvimento; 1 crítico). Critério 9: Atende → Parcial. Resumo: 10 → 9 de 10; Finalizado: sim → não.
 - 24/11/2026: os 26 testes do Playwright rodaram contra o site publicado (`BASE_URL`), com `26 passed`; o critério 8 agora tem evidência no ar (#35). 10 de 10, sem mudança de situação.
 - 19/11/2026: o ciclo de 18/11 entrou na `main` pelo PR #26 (`122ba4a`); CI run 44526764344 verde, com `raiz` e `deploy`. 10 de 10, sem mudança de situação. Evidência dos critérios 8, 10, 11 e 12 agora na `main`. Registrado em 24/11/2026 (#34).

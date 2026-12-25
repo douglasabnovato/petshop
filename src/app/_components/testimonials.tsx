@@ -2,8 +2,8 @@
 /* Carrossel de depoimentos, sem loop e acessível por teclado; enquanto o site for demonstração, eles aparecem marcados como ilustrativos */
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import tutor1 from "../../../public/tutor1.png";
-import tutor2 from "../../../public/tutor2.png";
+import tutor1 from "../../../public/tutor1.webp";
+import tutor2 from "../../../public/tutor2.webp";
 import { site } from "../../config/site";
 import { useCarrossel } from "./use-carrossel";
 

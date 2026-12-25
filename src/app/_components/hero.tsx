@@ -2,7 +2,7 @@
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import dogImg from "../../../public/hero-dog.webp";
-import catImg from "../../../public/cat-hero.png";
+import catImg from "../../../public/cat-hero.webp";
 import { whatsappLink } from "../../lib/whatsapp";
 
 export function Hero() {

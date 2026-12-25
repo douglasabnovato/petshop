@@ -2,8 +2,8 @@
 import Image from "next/image";
 import { Check, MapPin } from "lucide-react";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
-import about1Img from "../../../public/about-1.png";
-import about2Img from "../../../public/about-2.png";
+import about1Img from "../../../public/about-1.webp";
+import about2Img from "../../../public/about-2.webp";
 import { whatsappLink } from "../../lib/whatsapp";
 import { site } from "../../config/site";
 

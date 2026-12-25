@@ -33,8 +33,17 @@ test("do início ao WhatsApp em 1 clique, com a mensagem do site", async ({ page
   await aba.waitForLoadState();
   const m = mensagem(aba.url());
   expect(m.host).toBe("wa.me");
-  expect(m.numero).toMatch(/^55\d{10,11}$/);
+  /* Site de demonstração: sem número, para ninguém de fora receber a mensagem */
+  expect(m.numero).toBe("");
   expect(m.texto).toBe("Olá, vim pelo site e gostaria de mais informações.");
+});
+
+/* A loja é inventada: o aviso vem antes de qualquer botão de contato, nas 3 páginas */
+test("o aviso de demonstração aparece no topo das 3 páginas", async ({ page }) => {
+  for (const rota of ["./", "./sobre/", "./contatos/"]) {
+    await page.goto(rota);
+    await expect(page.getByRole("note").filter({ hasText: "Site de demonstração." })).toBeInViewport();
+  }
 });
 
 test("só pelo teclado: o WhatsApp está a até 3 Tabs do topo e abre com Enter", async ({ page, context }) => {
@@ -72,7 +81,7 @@ test("navega do início para Sobre e Contatos pelo rodapé e volta ao início", 
   await expect(page).toHaveURL(/\/petshop\/$/);
   await page.getByRole("contentinfo").getByRole("link", { name: "Contatos e localização" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Contatos" })).toBeVisible();
-  await expect(page.getByRole("main").getByRole("link", { name: /^\(67\)/ })).toHaveAttribute("href", /^https:\/\/wa\.me\/55\d+\?text=/);
+  await expect(page.getByRole("main").getByRole("link", { name: /^\(67\)/ })).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=/);
 });
 
 test("endereço inexistente mostra a página 404 em português, com volta ao início e sem violações do axe", async ({ page }) => {

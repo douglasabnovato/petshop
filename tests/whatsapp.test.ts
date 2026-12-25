@@ -10,6 +10,10 @@ describe("whatsappLink", () => {
     expect(url.searchParams.get("text")).toBe("Olá! Banho & tosa");
     expect(url.toString()).not.toContain(" ");
   });
+  it("na demonstração o link vai sem número; com o negócio real, leva o número do site", () => {
+    expect(new URL(whatsappLink()).pathname).toBe("/");
+    expect(new URL(whatsappLink("Oi", false)).pathname).toBe(`/${site.whatsapp}`);
+  });
   it("número só com dígitos, com DDI", () => {
     expect(site.whatsapp).toMatch(/^55\d{10,11}$/);
   });
