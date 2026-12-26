@@ -45,7 +45,7 @@ export function Footer() {
           </div>
           <address className="not-italic">
             <h2 className="text-2xl font-semibold mb-2">Contatos</h2>
-            <p>E-mail: <a className="underline" href={`mailto:${site.email}`}>{site.email}</a></p>
+            <p>E-mail: {site.isDemo ? `${site.email} (exemplo)` : <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>}</p>
             <p>Telefone: {site.isDemo ? `${site.phoneDisplay} (exemplo)` : <a className="underline" href={`tel:+${site.whatsapp}`}>{site.phoneDisplay}</a>}</p>
             <p>{site.address}</p>
             <p>{site.openingHours}</p>

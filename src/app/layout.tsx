@@ -28,9 +28,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Pular para o conteúdo
         </a>
         {site.isDemo && (
-          <p role="note" className="bg-[#FFD449] text-black text-center text-sm px-4 py-2">
+          <aside aria-label="Aviso" className="bg-[#FFD449] text-black text-center text-sm px-4 py-2">
             <strong>Site de demonstração.</strong> A loja não existe, e o WhatsApp abre sem número.
-          </p>
+          </aside>
         )}
         {children}
         <AosInit />

@@ -42,7 +42,10 @@ test("do início ao WhatsApp em 1 clique, com a mensagem do site", async ({ page
 test("o aviso de demonstração aparece no topo das 3 páginas", async ({ page }) => {
   for (const rota of ["./", "./sobre/", "./contatos/"]) {
     await page.goto(rota);
-    await expect(page.getByRole("note").filter({ hasText: "Site de demonstração." })).toBeInViewport();
+    await expect(page.getByRole("complementary", { name: "Aviso" })).toContainText("Site de demonstração.");
+    await expect(page.getByRole("complementary", { name: "Aviso" })).toBeInViewport();
+    /* O e-mail é de exemplo: aparece como texto, sem link */
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   }
 });
 
