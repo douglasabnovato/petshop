@@ -8,6 +8,13 @@ Landing page de um pet shop (projeto de estudo baseado no canal Sujeito Programa
 
 ![Cartão do Pet Shop Dev: banho e tosa, veterinário, táxi pet e hotel](public/cartao.jpg)
 
+## Telas
+
+<img src="docs/imagens/inicio-1366.jpg" width="640" alt="Início no computador, a 1366 px: aviso de site de demonstração, menu com Sobre, Serviços e Contato, o título Seu pet merece cuidado, carinho e atenção especial, o botão Contato via WhatsApp e a foto de um corgi">
+<img src="docs/imagens/inicio-375.jpg" width="200" alt="Início no celular, a 375 px: o mesmo aviso e menu, o título, o botão Contato via WhatsApp e a foto inteira do corgi">
+
+*Capturas de 26/12/2026, da versão deste README rodando no computador.*
+
 Estado e critérios: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/petshop/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
 ## 🧠 O que aprendi
