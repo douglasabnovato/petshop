@@ -49,6 +49,14 @@ test("o aviso de demonstração aparece no topo das 3 páginas", async ({ page }
   }
 });
 
+test("o cartão de compartilhamento existe no endereço declarado", async ({ page, request }) => {
+  await page.goto("./");
+  const imagem = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(imagem).toBe("https://douglasabnovato.github.io/petshop/cartao.jpg");
+  /* Baixa do endereço em teste, não do site no ar */
+  expect((await request.get(new URL("./cartao.jpg", page.url()).href)).status()).toBe(200);
+});
+
 test("só pelo teclado: o WhatsApp está a até 3 Tabs do topo e abre com Enter", async ({ page, context }) => {
   await page.goto("./");
   const botao = page.getByRole("region", { name: /Seu pet merece cuidado/ }).getByRole("link", { name: /Contato via WhatsApp/ });

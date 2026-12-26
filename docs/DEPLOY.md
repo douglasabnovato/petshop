@@ -43,6 +43,8 @@ Verificação feita antes da primeira entrega (registro antigo; a verificação 
 - E-mail, telefone e endereço em `src/config/site.ts` ainda são de exemplo; o WhatsApp veio do projeto original. Com `isDemo: true` o rodapé mostra "Site de demonstração" e os depoimentos aparecem como ilustrativos. Troque para `false` só quando os depoimentos forem reais (decisão sua).
 - Fotos de tutores e depoimentos são ilustrativos; se usar fotos de clientes reais, tenha a autorização de uso de imagem.
 
+- Os testes com `BASE_URL` no site no ar comparam com o que está publicado: o aviso de demonstração, o WhatsApp sem número e o cartão novo só passam ali depois que a `main` publicar esta versão.
+
 ## 3. Solução (passo a passo)
 
 ### Etapa 1 · Validar localmente (Git Bash)
