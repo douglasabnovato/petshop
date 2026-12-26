@@ -30,7 +30,7 @@ export function Testimonials() {
                     <div className="relative w-24 h-24">
                       <Image src={item.image} alt="" fill sizes="96px" className="object-cover rounded-full" />
                     </div>
-                    <blockquote className="text-gray-200">{item.content}</blockquote>
+                    <blockquote className="text-gray-200 max-w-[60ch]">{item.content}</blockquote>
                     <figcaption>
                       <p className="font-bold">{item.author}</p>
                       <p className="text-sm text-gray-300">{item.role}</p>

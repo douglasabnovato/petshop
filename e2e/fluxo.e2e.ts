@@ -57,15 +57,15 @@ test("o cartão de compartilhamento existe no endereço declarado", async ({ pag
   expect((await request.get(new URL("./cartao.jpg", page.url()).href)).status()).toBe(200);
 });
 
-test("só pelo teclado: o WhatsApp está a até 3 Tabs do topo e abre com Enter", async ({ page, context }) => {
+test("só pelo teclado: o \"Pular para o conteúdo\" leva ao WhatsApp no Tab seguinte, que abre com Enter", async ({ page, context }) => {
   await page.goto("./");
   const botao = page.getByRole("region", { name: /Seu pet merece cuidado/ }).getByRole("link", { name: /Contato via WhatsApp/ });
-  let achou = false;
-  for (let i = 0; i < 3 && !achou; i++) {
-    await page.keyboard.press("Tab");
-    achou = await botao.evaluate((el) => el === document.activeElement);
-  }
-  expect(achou, "o botão \"Contato via WhatsApp\" não apareceu nas 3 primeiras tabulações").toBe(true);
+  /* O topo tem a marca e 3 links; quem usa teclado passa por eles com o primeiro Tab da página */
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(botao).toBeFocused();
   /* Foco visível com o contorno que o app define (3 px sólido), não o anel padrão do navegador */
   expect(await botao.evaluate((el) => { const s = getComputedStyle(el); return `${s.outlineStyle} ${s.outlineWidth}`; })).toBe("solid 3px");
   const [aba] = await Promise.all([context.waitForEvent("page"), page.keyboard.press("Enter")]);
@@ -81,6 +81,23 @@ test("o contato de um serviço leva o nome do serviço na mensagem", async ({ pa
   const [aba] = await Promise.all([context.waitForEvent("page"), link.click()]);
   await aba.waitForLoadState();
   expect(mensagem(aba.url()).texto).toBe("Olá, vim pelo site e gostaria de mais informações sobre Banho & Tosa.");
+});
+
+test("o topo das 3 páginas traz a marca e leva a Sobre, Serviços e Contato", async ({ page }) => {
+  for (const rota of ["./", "./sobre/", "./contatos/"]) {
+    await page.goto(rota);
+    const topo = page.getByRole("banner");
+    await expect(topo.getByRole("link", { name: "Pet Shop Dev" })).toBeVisible();
+    await expect(topo.getByRole("navigation", { name: "Principal" }).getByRole("link")).toHaveText(["Sobre", "Serviços", "Contato"]);
+    await topo.getByRole("link", { name: "Serviços" }).click();
+    await expect(page.getByRole("heading", { level: 2, name: "Serviços" })).toBeInViewport();
+  }
+  await page.getByRole("banner").getByRole("link", { name: "Sobre" }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "Sobre" })).toBeInViewport();
+  await page.getByRole("banner").getByRole("link", { name: "Contato" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Contatos" })).toBeVisible();
+  await page.getByRole("banner").getByRole("link", { name: "Pet Shop Dev" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /Seu pet merece cuidado/ })).toBeVisible();
 });
 
 test("navega do início para Sobre e Contatos pelo rodapé e volta ao início", async ({ page }) => {
@@ -166,6 +183,17 @@ test.describe("celular (375 px)", () => {
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     });
   }
+
+  test("a foto do cachorro aparece inteira, fora do título", async ({ page }) => {
+    await page.goto("./");
+    const foto = page.getByRole("img", { name: "Cachorro sorridente" });
+    await foto.scrollIntoViewIfNeeded();
+    await expect(foto).toBeVisible();
+    await expect(foto).toHaveCSS("object-fit", "contain");
+    const [f, t] = [await foto.boundingBox(), await page.getByRole("heading", { level: 1 }).boundingBox()];
+    expect(f!.y).toBeGreaterThanOrEqual(t!.y + t!.height);
+    expect(f!.width).toBeGreaterThan(300);
+  });
 
   test("o botão do WhatsApp aparece na primeira tela", async ({ page }) => {
     await page.goto("./");

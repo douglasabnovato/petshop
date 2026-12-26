@@ -53,8 +53,8 @@ export function Footer() {
           <div>
             <h2 className="text-2xl font-semibold mb-2">Saiba mais</h2>
             <ul className="space-y-1">
-              <li><Link className="underline" href="/sobre">Sobre nós</Link></li>
-              <li><Link className="underline" href="/contatos">Contatos e localização</Link></li>
+              <li><Link className="inline-block py-1 underline" href="/sobre">Sobre nós</Link></li>
+              <li><Link className="inline-block py-1 underline" href="/contatos">Contatos e localização</Link></li>
             </ul>
             {socials.length > 0 && (
               <div className="flex gap-4 mt-4">

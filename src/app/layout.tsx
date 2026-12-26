@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { AosInit } from "./_components/aos-init";
+import { Header } from "./_components/header";
 import { site } from "../config/site";
 import { jsonLdScript, petStoreJsonLd } from "../lib/jsonld";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <strong>Site de demonstração.</strong> A loja não existe, e o WhatsApp abre sem número.
           </aside>
         )}
+        <Header />
         {children}
         <AosInit />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(petStoreJsonLd()) }} />

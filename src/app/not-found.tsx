@@ -12,7 +12,7 @@ export default function NotFound() {
       <main id="conteudo" className="container mx-auto px-4 py-16 space-y-6">
         <h1 className="text-4xl font-bold">Página não encontrada</h1>
         <p>O endereço que você abriu não existe ou mudou de lugar.</p>
-        <Link href="/" className="inline-block underline">Voltar ao início</Link>
+        <Link href="/" className="inline-block py-1 underline">Voltar ao início</Link>
       </main>
       <Footer />
     </>

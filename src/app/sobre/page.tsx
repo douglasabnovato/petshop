@@ -10,7 +10,7 @@ export default function Sobre() {
   return (
     <>
       <main id="conteudo">
-        <nav className="container mx-auto px-4 py-4"><Link href="/" className="underline">← Voltar ao início</Link></nav>
+        <nav className="container mx-auto px-4 py-4"><Link href="/" className="inline-block py-1 underline">← Voltar ao início</Link></nav>
         <h1 className="sr-only">Sobre nós</h1>
         <About />
       </main>
