@@ -2,15 +2,15 @@
 import Image from "next/image";
 import { Check, MapPin } from "lucide-react";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
-import about1Img from "../../../public/about-1.png";
-import about2Img from "../../../public/about-2.png";
+import about1Img from "../../../public/about-1.webp";
+import about2Img from "../../../public/about-2.webp";
 import { whatsappLink } from "../../lib/whatsapp";
 import { site } from "../../config/site";
 
 export function About() {
   /* overflow-x-clip: o estado inicial do AOS (fade-up-left/right) desloca os blocos 100 px e criava rolagem horizontal no celular */
   return (
-    <section className="bg-[#FDF6ec] py-16 overflow-x-clip" aria-labelledby="sobre-title">
+    <section id="sobre" className="bg-[#FDF6ec] py-16 overflow-x-clip" aria-labelledby="sobre-title">
       <div className="container px-4 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="relative" data-aos="fade-up-right" data-aos-delay="300">
@@ -24,7 +24,7 @@ export function About() {
 
           <div className="space-y-6 mt-10" data-aos="fade-up-left" data-aos-delay="300">
             <h2 id="sobre-title" className="text-4xl font-bold">Sobre</h2>
-            <p>
+            <p className="max-w-[60ch]">
               Quem nunca amou um animal ainda não despertou uma parte da própria alma. Acreditamos nisso e em oferecer, com
               facilidade, o que faz bem para o corpo e para o coração do seu pet: serviços cuidadosos, atendimento atencioso e
               um espaço seguro.

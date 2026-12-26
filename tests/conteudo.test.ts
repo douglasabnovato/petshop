@@ -9,7 +9,9 @@ describe("petStoreJsonLd", () => {
     const d = petStoreJsonLd();
     expect(d["@type"]).toBe("PetStore");
     expect(d.name).toBe(site.name);
-    expect(d.telephone).toBe(`+${site.whatsapp}`);
+    /* Na demonstração o telefone de exemplo não vai para os buscadores */
+    expect("telephone" in d).toBe(false);
+    expect(petStoreJsonLd({ ...site, isDemo: false } as unknown as typeof site).telephone).toBe(`+${site.whatsapp}`);
     expect(d.address.addressLocality).toBe("Campo Grande");
   });
   it("horário no formato do schema.org (Mo-Sa 08:00-18:00)", () => {

@@ -45,16 +45,16 @@ export function Footer() {
           </div>
           <address className="not-italic">
             <h2 className="text-2xl font-semibold mb-2">Contatos</h2>
-            <p>E-mail: <a className="underline" href={`mailto:${site.email}`}>{site.email}</a></p>
-            <p>Telefone: <a className="underline" href={`tel:+${site.whatsapp}`}>{site.phoneDisplay}</a></p>
+            <p>E-mail: {site.isDemo ? `${site.email} (exemplo)` : <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>}</p>
+            <p>Telefone: {site.isDemo ? `${site.phoneDisplay} (exemplo)` : <a className="underline" href={`tel:+${site.whatsapp}`}>{site.phoneDisplay}</a>}</p>
             <p>{site.address}</p>
             <p>{site.openingHours}</p>
           </address>
           <div>
             <h2 className="text-2xl font-semibold mb-2">Saiba mais</h2>
             <ul className="space-y-1">
-              <li><Link className="underline" href="/sobre">Sobre nós</Link></li>
-              <li><Link className="underline" href="/contatos">Contatos e localização</Link></li>
+              <li><Link className="inline-block py-1 underline" href="/sobre">Sobre nós</Link></li>
+              <li><Link className="inline-block py-1 underline" href="/contatos">Contatos e localização</Link></li>
             </ul>
             {socials.length > 0 && (
               <div className="flex gap-4 mt-4">

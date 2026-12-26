@@ -16,11 +16,12 @@ export function Services() {
   const [emblaRef, c] = useCarrossel({ align: "start", slidesToScroll: 1, breakpoints: { "(min-width: 768px)": { slidesToScroll: 3 } } });
 
   return (
-    <section className="bg-white py-16" aria-labelledby="servicos-title" aria-roledescription="carrossel">
+    <section id="servicos" className="bg-white py-16" aria-labelledby="servicos-title" aria-roledescription="carrossel">
       <div className="container mx-auto px-4">
         <h2 id="servicos-title" className="text-4xl font-bold mb-12">Serviços</h2>
         <div className="relative">
-          <div className="overflow-hidden" ref={emblaRef}>
+          {/* relative: sem ele, os textos só para leitor de tela dos slides seguintes alargavam a página no celular */}
+          <div className="relative overflow-hidden" ref={emblaRef}>
             <ul className="flex">
               {services.map((item, i) => {
                 const Icon = item.icon;

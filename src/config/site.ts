@@ -3,9 +3,10 @@ export const site = {
   name: "Pet Shop Dev",
   description: "Banho e tosa, consulta veterinária, táxi pet e hotel para pets em Campo Grande (MS).",
   url: "https://douglasabnovato.github.io/petshop/",
-  whatsapp: "556799998800",
-  phoneDisplay: "(67) 99999-8800",
-  email: "contato@petshopdev.com.br",
+  /* Número de exemplo, que não existe: com isDemo, o link do WhatsApp abre sem número */
+  whatsapp: "5567000000000",
+  phoneDisplay: "(67) 00000-0000",
+  email: "contato@petshopdev.example",
   address: "Rua X, Centro, Campo Grande - MS",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Centro%2C+Campo+Grande+-+MS",
   openingHours: "Segunda a sábado, das 8h às 18h",

@@ -2,8 +2,8 @@
 /* Carrossel de depoimentos, sem loop e acessível por teclado; enquanto o site for demonstração, eles aparecem marcados como ilustrativos */
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import tutor1 from "../../../public/tutor1.png";
-import tutor2 from "../../../public/tutor2.png";
+import tutor1 from "../../../public/tutor1.webp";
+import tutor2 from "../../../public/tutor2.webp";
 import { site } from "../../config/site";
 import { useCarrossel } from "./use-carrossel";
 
@@ -22,7 +22,8 @@ export function Testimonials() {
         <h2 id="depoimentos-title" className="text-4xl font-bold text-center mb-4">Depoimentos dos nossos clientes</h2>
         {site.isDemo && <p className="text-center mb-8 text-sm">Depoimentos ilustrativos deste site de demonstração.</p>}
         <div className="relative max-w-4xl mx-auto">
-          <div className="overflow-hidden" ref={emblaRef}>
+          {/* relative: sem ele, os textos só para leitor de tela dos slides seguintes alargavam a página no celular */}
+          <div className="relative overflow-hidden" ref={emblaRef}>
             <ul className="flex">
               {testimonials.map((item, i) => (
                 <li key={item.author} inert={c.foraDaTela(i)} className="flex-[0_0_100%] min-w-0 px-3">
@@ -30,7 +31,7 @@ export function Testimonials() {
                     <div className="relative w-24 h-24">
                       <Image src={item.image} alt="" fill sizes="96px" className="object-cover rounded-full" />
                     </div>
-                    <blockquote className="text-gray-200">{item.content}</blockquote>
+                    <blockquote className="text-gray-200 max-w-[60ch]">{item.content}</blockquote>
                     <figcaption>
                       <p className="font-bold">{item.author}</p>
                       <p className="text-sm text-gray-300">{item.role}</p>

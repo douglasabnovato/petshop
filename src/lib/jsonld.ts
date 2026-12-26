@@ -12,7 +12,7 @@ export function petStoreJsonLd(s: Site = site) {
     name: s.name,
     description: s.description,
     url: s.url,
-    telephone: `+${s.whatsapp}`,
+    ...(s.isDemo ? {} : { telephone: `+${s.whatsapp}` }),
     email: s.email,
     address: {
       "@type": "PostalAddress",
