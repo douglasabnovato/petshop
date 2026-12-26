@@ -22,7 +22,8 @@ export function Testimonials() {
         <h2 id="depoimentos-title" className="text-4xl font-bold text-center mb-4">Depoimentos dos nossos clientes</h2>
         {site.isDemo && <p className="text-center mb-8 text-sm">Depoimentos ilustrativos deste site de demonstração.</p>}
         <div className="relative max-w-4xl mx-auto">
-          <div className="overflow-hidden" ref={emblaRef}>
+          {/* relative: sem ele, os textos só para leitor de tela dos slides seguintes alargavam a página no celular */}
+          <div className="relative overflow-hidden" ref={emblaRef}>
             <ul className="flex">
               {testimonials.map((item, i) => (
                 <li key={item.author} inert={c.foraDaTela(i)} className="flex-[0_0_100%] min-w-0 px-3">

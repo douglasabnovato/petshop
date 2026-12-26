@@ -20,7 +20,8 @@ export function Services() {
       <div className="container mx-auto px-4">
         <h2 id="servicos-title" className="text-4xl font-bold mb-12">Serviços</h2>
         <div className="relative">
-          <div className="overflow-hidden" ref={emblaRef}>
+          {/* relative: sem ele, os textos só para leitor de tela dos slides seguintes alargavam a página no celular */}
+          <div className="relative overflow-hidden" ref={emblaRef}>
             <ul className="flex">
               {services.map((item, i) => {
                 const Icon = item.icon;

@@ -184,6 +184,26 @@ test.describe("celular (375 px)", () => {
     });
   }
 
+  /* Sem JavaScript o carrossel não se monta: é o que a pessoa vê até a página carregar. Letra larga = a reserva, antes da fonte da web */
+  for (const largura of [320, 375]) {
+    test(`sem JavaScript e com letra larga, nada passa da borda em ${largura} px`, async ({ browser, baseURL }) => {
+      const contexto = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: largura, height: 700 } });
+      const page = await contexto.newPage();
+      for (const rota of ["./", "./sobre/", "./contatos/"]) {
+        await page.goto(rota);
+        /* O addStyleTag espera um evento que não chega com o JavaScript desligado */
+        const total = await page.evaluate(() => {
+          const estilo = document.createElement("style");
+          estilo.textContent = '* { font-family: Verdana, "DejaVu Sans" !important; }';
+          document.head.append(estilo);
+          return document.documentElement.scrollWidth;
+        });
+        expect(total, rota).toBeLessThanOrEqual(largura);
+      }
+      await contexto.close();
+    });
+  }
+
   test("a foto do cachorro aparece inteira, fora do título", async ({ page }) => {
     await page.goto("./");
     const foto = page.getByRole("img", { name: "Cachorro sorridente" });
