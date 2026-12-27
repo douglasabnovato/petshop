@@ -39,7 +39,7 @@ Next.js 16 (App Router) · React 19 · Tailwind CSS 3 · Embla Carousel · AOS �
 
 ```bash
 npm ci
-npm run dev     # http://localhost:3000
+npm run dev     # http://localhost:3000, só neste computador
 npm run lint    # ESLint (regras do Next e de acessibilidade)
 npm test        # testes com Vitest
 npm run build   # gera out/ (site estático servido em /petshop)
