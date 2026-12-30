@@ -6,7 +6,7 @@ Trechos que saíram do README em 25/12/2026, sem mudança no texto. O estado atu
 
 ## Estado e próximos passos (conferido em 24/11/2026)
 
-Projeto de estudo (N1). Critérios: 9 de 10 aplicáveis atendidos em 21/12/2026 (os outros critérios, conferidos em 24/11/2026 contra a `main`, commit `122ba4a`, CI run [44526764344](https://github.com/douglasabnovato/petshop/actions/runs/44526764344) verde em 19/11/2026). Finalizado: não. Em 21/12/2026, o critério 9 voltou a Parcial: 4 alertas abertos do Dependabot sem decisão (4 de desenvolvimento; 1 crítico). O site está no GitHub Pages desde 16/11/2026, publicado pelo workflow `CI` na `main`. A `main` está protegida e só recebe mudanças por PR com o check `raiz` verde.
+Projeto de estudo (N1). Critérios: 10 de 10 aplicáveis atendidos em 26/12/2026 (os outros critérios, conferidos em 24/11/2026 contra a `main`, commit `122ba4a`, CI run [44526764344](https://github.com/douglasabnovato/petshop/actions/runs/44526764344) verde em 19/11/2026). Finalizado: sim. Em 26/12/2026, o critério 9 voltou a Atende, com 0 alertas abertos do Dependabot. O site está no GitHub Pages desde 16/11/2026, publicado pelo workflow `CI` na `main`. A `main` está protegida e só recebe mudanças por PR com o check `raiz` verde.
 
 **O que foi feito**
 
