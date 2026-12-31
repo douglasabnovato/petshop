@@ -93,7 +93,7 @@ Timebox: 40 min.
 | Perguntas frequentes | Sites de banho e tosa respondem preço, tempo e regras numa página de dúvidas e mandam o resto para o atendimento. Virou a seção com 6 perguntas e o link "Pergunte pelo WhatsApp" (#9) | [Exemplo de FAQ de banho e tosa](https://pet-grooming-site.pages.dev/faq), [Wassenger: dúvidas de rotina no atendimento](https://wassenger.com/blog/pt/answer-routine-pet-grooming-questions) |
 | Dados estruturados | O tipo PetStore é um subtipo de Store e de LocalBusiness; usar o subtipo mais específico, com horário no formato `Mo-Sa 08:00-18:00`. Virou o JSON-LD montado de `config/site.ts` (#9) | [schema.org: PetStore](https://schema.org/PetStore), [Referência de LocalBusiness](https://schemavalidator.pages.dev/schemas/localbusiness) |
 | Agendamento pelo WhatsApp | Pedir porte e pelagem já na primeira mensagem ajuda a reservar o tempo certo. Virou issue (#12) | [SchedulingKit: agendamento de banho e tosa pelo WhatsApp](https://schedulingkit.com/whatsapp-booking/pet-groomers) |
-| Foco em duas cores | O W3C descreve o indicador em duas cores (técnica C40), visível em fundo claro e escuro. Virou contorno escuro com anel branco (#8) | [W3C: Focus Appearance](https://w3c.github.io/wcag/understanding/focus-appearance-enhanced) |
+| Foco em duas cores | O W3C descreve o indicador em duas cores (técnica C40), visível em fundo claro e escuro. Virou contorno escuro com anel branco (#8) | [W3C: Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) |
 
 **Backlog priorizado (impacto × esforço).**
 
